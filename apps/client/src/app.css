@@ -1,0 +1,335 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  --bg: #07111f;
+  --panel: rgba(8, 20, 37, 0.82);
+  --panel-border: rgba(146, 192, 255, 0.18);
+  --text: #ecf4ff;
+  --muted: #8fa8c9;
+  --accent: #46d1b6;
+  --accent-strong: #23f0c7;
+  --secondary: #16314d;
+  --danger: #ff7676;
+  --gold: #ffc857;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(51, 112, 255, 0.34), transparent 32%),
+    radial-gradient(circle at bottom right, rgba(70, 209, 182, 0.2), transparent 30%),
+    linear-gradient(180deg, #040b16 0%, #081423 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.ambient {
+  position: absolute;
+  inset: auto;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.ambient-one {
+  width: 240px;
+  height: 240px;
+  top: 10%;
+  left: 5%;
+  background: rgba(70, 209, 182, 0.24);
+}
+
+.ambient-two {
+  width: 320px;
+  height: 320px;
+  right: 8%;
+  bottom: 10%;
+  background: rgba(54, 120, 255, 0.24);
+}
+
+.panel {
+  position: relative;
+  width: min(100%, 1080px);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(24px);
+}
+
+.auth-panel {
+  max-width: 460px;
+  padding: 32px;
+}
+
+.hero-panel,
+.game-panel,
+.panel:not(.auth-panel) {
+  padding: 24px;
+}
+
+.dashboard-grid {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1080px);
+  display: grid;
+  gap: 20px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  line-height: 0.96;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  margin: 24px 0 20px;
+}
+
+.field input {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.primary-button,
+.secondary-button,
+.chip,
+.cell {
+  border: 0;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    opacity 160ms ease;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #04111d;
+  font-weight: 700;
+}
+
+.secondary-button,
+.chip {
+  background: var(--secondary);
+  color: var(--text);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.chip:hover,
+.cell:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.cell:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mode-switch,
+.hero-actions,
+.section-header,
+.game-meta,
+.player-card,
+.leader-card,
+.room-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mode-switch {
+  margin: 22px 0 18px;
+}
+
+.chip {
+  padding: 12px 16px;
+  border-radius: 999px;
+}
+
+.chip-active {
+  background: rgba(70, 209, 182, 0.2);
+  color: var(--accent-strong);
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.room-card,
+.leader-card,
+.player-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.score-badge {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 200, 87, 0.14);
+  color: var(--gold);
+}
+
+.room-actions-panel {
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.game-meta {
+  margin: 18px 0 22px;
+  align-items: stretch;
+}
+
+.game-meta > div {
+  flex: 1;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: clamp(2rem, 10vw, 4.25rem);
+  font-weight: 800;
+}
+
+.cell-winning {
+  background: rgba(70, 209, 182, 0.18);
+  color: var(--accent-strong);
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.player-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.status-dot-offline {
+  background: var(--danger);
+}
+
+.challenge-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgba(2, 8, 16, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.challenge-dialog {
+  max-width: 420px;
+  padding: 24px;
+}
+
+.error-text {
+  margin-top: 14px;
+  color: var(--danger);
+}
+
+@media (max-width: 768px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .dashboard-grid {
+    gap: 16px;
+  }
+
+  .game-meta,
+  .hero-actions,
+  .section-header,
+  .player-card,
+  .leader-card,
+  .room-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mode-switch {
+    flex-wrap: wrap;
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}

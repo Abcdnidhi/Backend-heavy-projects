@@ -1,0 +1,17 @@
+{
+  "name": "lila-multiplayer-tic-tac-toe",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/client",
+    "nakama"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev:client": "npm run dev --workspace @lila/client",
+    "build:client": "npm run build --workspace @lila/client",
+    "build:nakama": "npm run build --workspace @lila/nakama",
+    "check": "npm run lint --workspaces && npm run typecheck --workspaces"
+  }
+}
+
