@@ -24,6 +24,10 @@ export default function App() {
   const [matchState, setMatchState] = useState<MatchStateView | null>(null);
   const socketRef = useRef<MatchSocket | null>(null);
 
+  const dismissError = () => {
+    setError(null);
+  };
+
   const lobbyReady = useMemo(() => Boolean(user && !matchState), [user, matchState]);
 
   const loadLobbyData = async () => {
@@ -53,19 +57,25 @@ export default function App() {
   }, []);
 
   const joinMatch = async (matchId: string) => {
-    if (socketRef.current) {
-      await socketRef.current.leave();
-    }
+    try {
+      if (socketRef.current) {
+        await socketRef.current.leave();
+      }
 
-    socketRef.current = await nakamaService.connectToMatch(matchId, {
-      onState: (state) => {
-        setMatchState(state);
-        setError(null);
-      },
-      onClose: () => {
-        setError("Realtime connection closed. Rejoin from the lobby if needed.");
-      },
-    });
+      socketRef.current = await nakamaService.connectToMatch(matchId, {
+        onState: (state) => {
+          setMatchState(state);
+          setError(null);
+        },
+        onClose: () => {
+          setError("Realtime connection closed. Rejoin from the lobby if needed.");
+        },
+      });
+    } catch (joinError) {
+      setError(
+        joinError instanceof Error ? joinError.message : "Unable to join room.",
+      );
+    }
   };
 
   const handleAuthenticate = async () => {
@@ -227,6 +237,20 @@ export default function App() {
           onChallenge={handleChallenge}
           onRespondToChallenge={handleRespondToChallenge}
         />
+      ) : null}
+
+      {error ? (
+        <section className="challenge-modal">
+          <div className="challenge-dialog panel">
+            <span className="eyebrow">Notice</span>
+            <h3>{error}</h3>
+            <div className="hero-actions">
+              <button className="primary-button" onClick={dismissError}>
+                Close
+              </button>
+            </div>
+          </div>
+        </section>
       ) : null}
     </main>
   );

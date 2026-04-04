@@ -34,8 +34,8 @@ export function LobbyView({
         <span className="eyebrow">Welcome back</span>
         <h2>{user.displayName}</h2>
         <p className="muted">
-          Pick a mode, start a room, and test the realtime experience on multiple
-          tabs or devices.
+          Create a room for up to 5 users, challenge anyone inside, or use quick
+          match to join a random available player.
         </p>
 
         <div className="mode-switch">
@@ -73,9 +73,7 @@ export function LobbyView({
         </div>
         <div className="stack">
           {rooms.length === 0 ? (
-            <p className="muted">
-              No open rooms right now. Create one to get started.
-            </p>
+            <p className="muted">No open rooms right now. Create one to get started.</p>
           ) : (
             rooms.map((room) => (
               <article key={room.matchId} className="room-card">
@@ -109,7 +107,10 @@ export function LobbyView({
             <p className="muted">No completed matches yet.</p>
           ) : (
             leaderboard.map((entry) => (
-              <article key={`${entry.rank}-${entry.displayName}`} className="leader-card">
+              <article
+                key={`${entry.rank}-${entry.displayName}`}
+                className="leader-card"
+              >
                 <div>
                   <strong>
                     #{entry.rank} {entry.displayName}

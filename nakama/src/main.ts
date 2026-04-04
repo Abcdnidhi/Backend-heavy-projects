@@ -197,18 +197,27 @@ function rpcQuickMatch(
 
   const request = payload ? (JSON.parse(payload) as { mode?: MatchMode }) : {};
   const mode: MatchMode = request.mode === "timed" ? "timed" : "classic";
-  const openMatches = nk.matchList(100, true, "", 0, 1, "");
+  const openMatches = nk.matchList(100, true, "", 0, MAX_ROOM_PLAYERS, "");
   const candidate = openMatches.find((match) => {
     if (!match.label) {
       return false;
     }
 
     const label = JSON.parse(match.label);
-    return label.open === true && label.mode === mode && (label.playerCount ?? 0) < MAX_ROOM_PLAYERS;
+    const playerCount = label.playerCount ?? 0;
+    return (
+      label.open === true &&
+      label.mode === mode &&
+      playerCount > 0 &&
+      playerCount < MAX_ROOM_PLAYERS
+    );
   });
 
-  const matchId =
-    candidate?.matchId ?? nk.matchCreate("tic_tac_toe", { mode, ownerUserId: ctx.userId });
+  if (!candidate) {
+    throw new Error("No user is online.");
+  }
+
+  const matchId = candidate.matchId;
 
   logger.info("Quick match routed user %s to %s (%s mode)", ctx.userId, matchId, mode);
   return JSON.stringify({ matchId });

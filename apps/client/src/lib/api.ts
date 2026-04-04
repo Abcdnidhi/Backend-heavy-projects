@@ -10,6 +10,8 @@ import type {
 
 const SCHEME = import.meta.env.VITE_NAKAMA_SCHEME ?? "http";
 const HOST = import.meta.env.VITE_NAKAMA_HOST ?? "127.0.0.1";
+// const HOST = import.meta.env.VITE_NAKAMA_HOST ?? "192.168.1.172";
+
 const PORT = import.meta.env.VITE_NAKAMA_PORT ?? "7350";
 const SERVER_KEY = import.meta.env.VITE_NAKAMA_SERVER_KEY ?? "supersecret";
 const USE_SSL = SCHEME === "https";
@@ -31,9 +33,9 @@ export class NakamaService {
   }
 
   async authenticate(displayName: string) {
-    const existingId = localStorage.getItem("lila.deviceId");
+    const existingId = sessionStorage.getItem("lila.deviceId");
     const deviceId = existingId ?? nanoid();
-    localStorage.setItem("lila.deviceId", deviceId);
+    sessionStorage.setItem("lila.deviceId", deviceId);
 
     const username =
       displayName.trim().toLowerCase().replace(/\s+/g, "-") ||

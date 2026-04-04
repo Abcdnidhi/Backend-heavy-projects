@@ -144,7 +144,7 @@ export function GameView({
                     {player.displayName} {player.symbol ? `(${player.symbol})` : ""}
                   </strong>
                   <p className="muted">
-                    {player.connected ? "Connected" : "Disconnected"} • {player.isPlaying ? "Playing" : "Idle"} • {player.wins}W / {player.losses}L / {player.draws}D
+                    @{player.username} • {player.connected ? "Connected" : "Disconnected"} • {player.isPlaying ? "Playing" : "Idle"} • {player.wins}W / {player.losses}L / {player.draws}D
                   </p>
                 </div>
                 <div className="player-actions">
