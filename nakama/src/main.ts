@@ -179,7 +179,6 @@ function rpcListRooms(_: nkruntime.Context, __: nkruntime.Logger, nk: nkruntime.
         open: label.open ?? false,
       };
     })
-    .filter((room) => room.open)
     .map(({ open, ...room }) => room);
 
   return JSON.stringify({ rooms });

@@ -85,6 +85,9 @@ export default function App() {
     try {
       const sessionUser = await nakamaService.authenticate(displayName);
       setUser(sessionUser);
+      if (sessionUser.existingUser) {
+        setError("User already exists. Logged into the existing user.");
+      }
     } catch (authError) {
       setError(
         authError instanceof Error ? authError.message : "Authentication failed.",

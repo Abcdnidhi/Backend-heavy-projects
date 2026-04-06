@@ -73,4 +73,5 @@ export interface SessionUser {
   username: string;
   displayName: string;
   token: string;
+  existingUser?: boolean;
 }

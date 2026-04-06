@@ -87,9 +87,8 @@ export function LobbyView({
                 <button
                   className="secondary-button"
                   onClick={() => onJoinRoom(room.matchId)}
-                  disabled={room.playerCount >= room.maxPlayers}
                 >
-                  Join
+                  {room.playerCount >= room.maxPlayers ? "Join Room" : "Join"}
                 </button>
               </article>
             ))

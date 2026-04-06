@@ -32,27 +32,36 @@ export class NakamaService {
     return this.user;
   }
 
-  async authenticate(displayName: string) {
-    const existingId = sessionStorage.getItem("lila.deviceId");
-    const deviceId = existingId ?? nanoid();
-    sessionStorage.setItem("lila.deviceId", deviceId);
+  private buildUsername(displayName: string, fallbackSeed: string) {
+    return (
+      displayName
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || `player-${fallbackSeed.slice(0, 6)}`
+    );
+  }
 
-    const username =
-      displayName.trim().toLowerCase().replace(/\s+/g, "-") ||
-      `player-${deviceId.slice(0, 6)}`;
+  async authenticate(displayName: string) {
+    const fallbackSeed = nanoid();
+    const trimmedName = displayName.trim() || "Anonymous Player";
+    const username = this.buildUsername(trimmedName, fallbackSeed);
+    const deviceId = `lila-device:${username}`;
+    sessionStorage.setItem("lila.deviceId", deviceId);
 
     this.session = await this.client.authenticateDevice(
       deviceId,
       true,
       username,
-      { displayName: displayName.trim() || "Anonymous Player" },
+      { displayName: trimmedName },
     );
 
     this.user = {
       id: this.session.user_id ?? deviceId,
       username,
-      displayName: displayName.trim() || "Anonymous Player",
+      displayName: trimmedName,
       token: this.session.token ?? "",
+      existingUser: !this.session.created,
     };
 
     localStorage.setItem("lila.displayName", this.user.displayName);
